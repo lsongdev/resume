@@ -43,11 +43,8 @@ flex: none;
 gap: .45rem;
 margin-inline-start: auto;
 }
-@media screen and (max-width: 768px) {
-body {
-width: 90%;
-font-size: 12px;
-}
+.downloads-short-label {
+display: none;
 }
 @media print {
 body {
@@ -92,6 +89,41 @@ display: none;
 .translate-resume {
 border-color: currentColor;
 }
+@media screen and (max-width: 768px) {
+body {
+width: 90%;
+font-size: 12px;
+}
+.resume-toolbar {
+gap: .25rem;
+padding-block: .3rem;
+}
+.resume-views:not([hidden]) {
+gap: .08rem;
+}
+.resume-views button {
+padding-inline: .25rem;
+}
+.downloads {
+gap: .2rem;
+}
+.downloads-label {
+display: none;
+}
+.downloads-short-label {
+display: inline;
+}
+.downloads a {
+display: inline-flex;
+align-items: center;
+min-height: 2.25rem;
+padding-inline: .15rem;
+}
+.translate-resume,
+.print-resume {
+padding-inline: .3rem;
+}
+}
 </style>
 </head>
 <body>
@@ -106,9 +138,9 @@ border-color: currentColor;
       <button type="button" data-view="product" aria-pressed="false">产品负责人</button>
     </div>
     <div class="downloads" role="group" aria-label="下载简历">
-      <span>Format</span>
+      <span class="downloads-label">Format</span>
       <a data-pdf-link href="resume.pdf">PDF</a>
-      <a href="resume.md">Markdown</a>
+      <a href="resume.md" aria-label="Markdown"><span class="downloads-label">Markdown</span><span class="downloads-short-label" aria-hidden="true">MD</span></a>
       <button type="button" class="translate-resume" aria-describedby="translation-status" aria-label="云翻译为英文" title="用 MyMemory 翻译当前视角" hidden>EN</button>
       <button type="button" class="print-resume" hidden>打印</button>
     </div>
@@ -141,8 +173,6 @@ Technical Leader）</em></li>
 年起创办松创智汇，开展软件基础平台、网络基础设施、AI Agent
 及开发者工具相关研发。</p>
 <p>技术实践覆盖前后端、云计算、网络协议、系统软件、移动应用和嵌入式软硬件。重视从技术原理出发理解系统，并将复杂能力抽象为简单、可靠、易用的产品；既有业务架构与团队协作经验，也长期保持亲手研发和开源实践。</p>
-<p><em>本简历正在按访谈内容逐步更新；完整技术过程与待核实信息见 <a href="docs/interview-notes.md">访谈素材记录</a>。</em>
-<!-- roles: all --></p>
 <hr />
 </section>
 <section id="工作经历" class="level2">
@@ -503,11 +533,19 @@ http://lsong.org<br />
       if (heading?.matches('h2, h3, h4, h5, h6') &&
           (!after || after.matches('h2, h3, h4, h5, h6'))) heading.hidden = list.hidden;
     }
+    if (!nav.hidden) revealActiveView();
     main.dispatchEvent(new Event('resume-view-change'));
     animation?.cancel();
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       animation = main.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 160 });
     }
+  }
+  function revealActiveView() {
+    const active = nav.querySelector('[aria-pressed="true"]');
+    const strip = nav.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    if (tab.left < strip.left) nav.scrollLeft += tab.left - strip.left;
+    else if (tab.right > strip.right) nav.scrollLeft += tab.right - strip.right;
   }
   function fromUrl() {
     const view = new URL(location.href).searchParams.get('view');
@@ -528,6 +566,8 @@ http://lsong.org<br />
   addEventListener('popstate', fromUrl);
   fromUrl();
   nav.hidden = false;
+  new ResizeObserver(revealActiveView).observe(nav);
+  document.fonts.ready.then(revealActiveView);
 })();
 
 (() => {

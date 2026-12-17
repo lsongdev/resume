@@ -42,11 +42,8 @@ ul {
   margin-inline-start: auto;
 }
 
-@media screen and (max-width: 768px) {
-  body {
-    width: 90%;
-    font-size: 12px;
-  }
+.downloads-short-label {
+  display: none;
 }
 
 @media print {
@@ -97,4 +94,48 @@ ul {
 
 .translate-resume {
   border-color: currentColor;
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    width: 90%;
+    font-size: 12px;
+  }
+
+  .resume-toolbar {
+    gap: .25rem;
+    padding-block: .3rem;
+  }
+
+  .resume-views:not([hidden]) {
+    gap: .08rem;
+  }
+
+  .resume-views button {
+    padding-inline: .25rem;
+  }
+
+  .downloads {
+    gap: .2rem;
+  }
+
+  .downloads-label {
+    display: none;
+  }
+
+  .downloads-short-label {
+    display: inline;
+  }
+
+  .downloads a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: .15rem;
+  }
+
+  .translate-resume,
+  .print-resume {
+    padding-inline: .3rem;
+  }
 }

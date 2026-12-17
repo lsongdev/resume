@@ -21,9 +21,9 @@ $endfor$
       <button type="button" data-view="product" aria-pressed="false">产品负责人</button>
     </div>
     <div class="downloads" role="group" aria-label="下载简历">
-      <span>Format</span>
+      <span class="downloads-label">Format</span>
       <a data-pdf-link href="resume.pdf">PDF</a>
-      <a href="resume.md">Markdown</a>
+      <a href="resume.md" aria-label="Markdown"><span class="downloads-label">Markdown</span><span class="downloads-short-label" aria-hidden="true">MD</span></a>
       <button type="button" class="translate-resume" aria-describedby="translation-status" aria-label="云翻译为英文" title="用 MyMemory 翻译当前视角" hidden>EN</button>
       <button type="button" class="print-resume" hidden>打印</button>
     </div>
@@ -78,11 +78,19 @@ $body$
       if (heading?.matches('h2, h3, h4, h5, h6') &&
           (!after || after.matches('h2, h3, h4, h5, h6'))) heading.hidden = list.hidden;
     }
+    if (!nav.hidden) revealActiveView();
     main.dispatchEvent(new Event('resume-view-change'));
     animation?.cancel();
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       animation = main.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 160 });
     }
+  }
+  function revealActiveView() {
+    const active = nav.querySelector('[aria-pressed="true"]');
+    const strip = nav.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    if (tab.left < strip.left) nav.scrollLeft += tab.left - strip.left;
+    else if (tab.right > strip.right) nav.scrollLeft += tab.right - strip.right;
   }
   function fromUrl() {
     const view = new URL(location.href).searchParams.get('view');
@@ -103,6 +111,8 @@ $body$
   addEventListener('popstate', fromUrl);
   fromUrl();
   nav.hidden = false;
+  new ResizeObserver(revealActiveView).observe(nav);
+  document.fonts.ready.then(revealActiveView);
 })();
 
 (() => {
