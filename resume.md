@@ -9,7 +9,7 @@ lang: zh-CN
 - **刘松** / 男 / 1989
 - 工作经验：*15 年以上*
 - 职业方向：*技术专家 / 架构师 / 技术驱动型研发负责人（Hands-on Technical Leader）*
-- 求职范围：中国北京
+- 工作地点：北京 (Beijing, China)
 
 ---
 
@@ -25,8 +25,6 @@ lang: zh-CN
 拥有 15 年以上软件研发和技术管理经验，曾任字节跳动火山引擎 IaaS 前端研发负责人，负责跨城市、60+ 人的研发团队；此前在蚂蚁集团、美团等企业从事复杂业务系统架构、研发和团队建设。2023 年起创办松创智汇，开展软件基础平台、网络基础设施、AI Agent 及开发者工具相关研发。
 
 技术实践覆盖前后端、云计算、网络协议、系统软件、移动应用和嵌入式软硬件。重视从技术原理出发理解系统，并将复杂能力抽象为简单、可靠、易用的产品；既有业务架构与团队协作经验，也长期保持亲手研发和开源实践。
-
-*本简历正在按访谈内容逐步更新；完整技术过程与待核实信息见 [访谈素材记录](docs/interview-notes.md)。* <!-- roles: all -->
 
 ---
 
@@ -159,39 +157,13 @@ such as its flagship product, Word Processing System 1.0, which launched in 1989
 
 ### 近年研发与产品实践（持续补充）
 
-- **[PyBlocks](https://github.com/lsongdev/pyblocks)**：陪孩子玩电子积木时，发现每换一块开发板就要重新熟悉一套工具，于是独立开发了浏览器积木编程工作台。用户可先搭积木，再连接 micro:bit、ESP32、Pico 或 LEGO SPIKE Prime，上传生成的 Python 并查看运行结果。
+- **[PyBlocks](https://github.com/lsongdev/pyblocks)**：陪孩子玩电子积木时，发现每换一块开发板就要重新熟悉一套工具，于是独立开发了浏览器积木编程工作台。用户可先搭积木，再连接 micro:bit、ESP32、Pico 或 LEGO SPIKE Prime，上传生成的 Python 并查看运行结果 详见 [Playing With Circuits and Building Blocks With My Child](https://blog.lsong.org/2026/12/playing-with-circuits-and-building-blocks.html)。
 - **[ReaChat](https://chat.lsong.org/)**：面向个人与团队的实时聊天应用，提供 Web 和原生 iOS 客户端；实现消息同步、实时流式消息和音视频通话，iOS 通过 TestFlight 验证版本。
 - **[files-go](https://github.com/lsongdev/files-go)**：面向 NAS / 文件管理场景的文件索引与媒体增强系统，围绕海量文件索引、多挂载点以及插件式媒体元数据处理展开设计，支持文件浏览与媒体资源聚合。
 - **[PicoVPN iOS](https://github.com/lsongdev/picovpn-ios)**：基于 Apple NetworkExtension 与 Xray-core 的 iOS VPN 客户端。先以 Swift 验证网络流量接入，再研究 Go 交叉编译，自行实现应用与 Xray 内核之间的桥接层，构建多协议配置模型与交互界面；已在真实设备上实现可用的网络代理能力，尚未正式上架 App Store。
 - **[FlakeMQ](https://github.com/lsongdev/flakemq-ios)**：面向开发者的轻量 MQTT 客户端，将服务器、Topic 与消息收发组织为类似聊天的交互流程；集成 CocoaMQTT，处理连接保活和断线重连。已上架 App Store，有一定自然下载。
 - **[ExamGo](https://github.com/lsongdev/ExamGo)**：由业余无线电考试题库网页工具演进而来的通用练习应用，题库与应用逻辑分离，可按统一格式加载题库，支持练习、模拟考试和评分。已上架。
 - **[Easy NFC](https://github.com/lsongdev/easynfc-ios)**：在研究 NFC 标签、通信机制及数据读写原理的过程中开发的移动工具，重在协议探索和简洁的标签读写体验；具体支持范围及发布状态待补充。
-
-### 开源项目
-
-- [pyblocks](https://github.com/lsongdev/pyblocks) Visual MicroPython programming for real hardware.
-- [yuzukineko-linux](https://github.com/lsongdev/yuzukineko-linux) Reproducible Linux USB serial console setup for the YuzukiNeko F101S3.
-- [ohmyserver](https://github.com/lsongdev/ohmyserver) A lightweight, self-hosted server control panel written in Go.
-- [tinyradio](https://github.com/lsongdev/tinyradio) ESP32-based AM/FM/SSB receiver firmware for SI4732 radios.
-- [uvk6-reborn](https://github.com/lsongdev/uvk6-reborn) Experimental radio firmware for the Quansheng UV-K6.
-- [mytv-android](https://github.com/lsongdev/mytv-android) A simple IPTV app for Android TV.
-- [vxapp](https://github.com/lsongdev/vxapp) A CLI toolkit for building, previewing, and publishing WeChat Mini Programs.
-- [node-escpos](https://github.com/lsongdev/node-escpos) ESC/POS Printer driver for node ⛳️
-- [konke](https://github.com/lsongdev/konke) 🔌 konke sdk for node.js 
-- [node-bluetooth](https://github.com/lsongdev/node-bluetooth) Bluetooth serial port communication for Node.js
-- [node-yeelight](https://github.com/lsongdev/node-yeelight) 💡 A Node.js lib for the yeelight smart bulb
-- [multiline.js](https://www.npmjs.com/package/multiline.js) Multiline strings in JavaScript
-- [wechat-lite](https://www.npmjs.com/package/wechat-lite) wechat js api
-- [xfind](https://github.com/lsongdev/xfind) 🔍 Simple and fast glob alternative in Node.js, just ~65lines!
-- [express-favicon](https://www.npmjs.com/package/express-favicon) express favicon
-- [geoip-local](https://www.npmjs.com/package/geoip-local) geoip tools for nodejs .
-- [minidate](https://github.com/lsongdev/minidate) 📅 Minimal Date Library for JavaScript and Node.js with no dependencies, just ~3kb!
-- [mongoose-paginate](https://github.com/lsongdev/mongoose-paginate) Mongoose paginate.
-- [simsimi](https://github.com/lsongdev/simsimi) 🐥 Simsimi API in Node.js 🐔
-- [pinyin.js](https://github.com/lsongdev/pinyin.js) convert Chinese to PinYin
-- [ifconfig](https://github.com/lsongdev/node-ntp) ⌛ simple network time protocol implementation for node.js
-- [dns2](https://github.com/lsongdev/node-dns) 🌐 DNS Server and Client Implementation in Pure JavaScript.
-- [kelp projects](https://github.com/kelpjs) The next full-featured javascript frameworks.
 
 for more projects please visit [GitHub.com](https://github.com/lsongdev) .
 
@@ -205,7 +177,7 @@ for more projects please visit [GitHub.com](https://github.com/lsongdev) .
 - [Install Ruby2.0 on Mac OS X without RVM](https://blog.lsong.org/2014/01/install-ruby-2-0-on-mac-os-x-without-rvm.html)
 - [How to set up your own Git server on Linux](https://blog.lsong.org/2014/01/how-to-set-up-your-own-git-server-on-linux.html)
 
-for more posts please visit: https://blog.lsong.org .
+for more posts please visit: <https://blog.lsong.org>.
 
 ## 技能清单 <!-- roles: all -->
 
