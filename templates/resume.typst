@@ -1,0 +1,5 @@
+#set document(title: [$pagetitle$], author: "$author$")
+#set text(font: ("Noto Serif SC", "Noto Emoji"), size: 10pt, lang: "zh")
+#set page(paper: "a4", margin: 18mm, numbering: "1 / 1")
+
+$body$

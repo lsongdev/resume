@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="刘松">
+  <title>刘松 - Resume</title>
+  <style type="text/css">body {
+font-family: serif;
+width: 50%;
+margin: auto;
+font-family: serif;
+}
+ol,
+ul {
+padding-left: 1.2em;
+}
+.resume-home {
+flex: none;
+font-weight: bold;
+color: inherit;
+text-decoration: none;
+}
+.resume-home:hover {
+text-decoration: underline;
+}
+.resume-toolbar {
+position: sticky;
+top: 0;
+z-index: 1;
+display: flex;
+align-items: center;
+gap: .35rem clamp(.35rem, 1vw, .9rem);
+padding: .6rem 0;
+margin-bottom: .75rem;
+border-bottom: 1px solid currentColor;
+background: Canvas;
+}
+.downloads {
+display: flex;
+align-items: center;
+flex: none;
+gap: .45rem;
+margin-inline-start: auto;
+}
+@media screen and (max-width: 768px) {
+body {
+width: 90%;
+font-size: 12px;
+}
+}
+@media print {
+body {
+width: 100%;
+}
+.resume-toolbar,
+#translation-status {
+display: none;
+}
+}
+.resume-views:not([hidden]) {
+display: flex;
+min-width: 0;
+overflow-x: auto;
+scrollbar-width: none;
+white-space: nowrap;
+gap: .25rem;
+}
+.resume-views button,
+.translate-resume,
+.print-resume {
+font: inherit;
+color: inherit;
+background: transparent;
+border: 1px solid transparent;
+border-radius: .4rem;
+padding: .33rem .55rem;
+min-height: 2.25rem;
+flex: none;
+cursor: pointer;
+}
+.resume-views button[aria-pressed="true"] {
+border-color: currentColor;
+font-weight: bold;
+}
+.print-resume {
+border-color: currentColor;
+}
+#translation-status:empty {
+display: none;
+}
+.translate-resume {
+border-color: currentColor;
+}
+</style>
+</head>
+<body>
+  <nav class="resume-toolbar" aria-label="简历导航">
+    <a class="resume-home" href="#" lang="en">Résumé</a>
+    <div class="resume-views" role="group" aria-label="简历视角" hidden>
+      <button type="button" data-view="all" aria-pressed="true">总览</button>
+      <button type="button" data-view="frontend" aria-pressed="false">前端专家</button>
+      <button type="button" data-view="backend" aria-pressed="false">后端专家</button>
+      <button type="button" data-view="lead" aria-pressed="false">团队负责人</button>
+      <button type="button" data-view="platform" aria-pressed="false">架构师</button>
+      <button type="button" data-view="product" aria-pressed="false">产品负责人</button>
+    </div>
+    <div class="downloads" role="group" aria-label="下载简历">
+      <span>Format</span>
+      <a data-pdf-link href="resume.pdf">PDF</a>
+      <a href="resume.md">Markdown</a>
+      <button type="button" class="translate-resume" aria-describedby="translation-status" aria-label="云翻译为英文" title="用 MyMemory 翻译当前视角" hidden>EN</button>
+      <button type="button" class="print-resume" hidden>打印</button>
+    </div>
+  </nav>
+  <p id="translation-status" role="status"></p>
+  <main>
+<section id="简历" class="level1">
+<h1>简历</h1>
+<ul>
+<li><strong>刘松</strong> / 男 / 1989</li>
+<li>工作经验：<em>15 年以上</em></li>
+<li>职业方向：<em>技术专家 / 架构师 / 技术驱动型研发负责人（Hands-on
+Technical Leader）</em></li>
+<li>求职范围：中国北京</li>
+</ul>
+<hr />
+<section id="联系方式" class="level2">
+<h2>联系方式</h2>
+<ul>
+<li>Email: <a href="mailto:song940@gmail.com" class="email">song940@gmail.com</a></li>
+<li>Mobile: <a href="tel:+8618510100102">(+86)185-1010-0102</a></li>
+</ul>
+<hr />
+</section>
+<section id="简短介绍" class="level2">
+<h2>简短介绍</h2>
+<p>拥有 15 年以上软件研发和技术管理经验，曾任字节跳动火山引擎 IaaS
+前端研发负责人，负责跨城市、60+
+人的研发团队；此前在蚂蚁集团、美团等企业从事复杂业务系统架构、研发和团队建设。2023
+年起创办松创智汇，开展软件基础平台、网络基础设施、AI Agent
+及开发者工具相关研发。</p>
+<p>技术实践覆盖前后端、云计算、网络协议、系统软件、移动应用和嵌入式软硬件。重视从技术原理出发理解系统，并将复杂能力抽象为简单、可靠、易用的产品；既有业务架构与团队协作经验，也长期保持亲手研发和开源实践。</p>
+<p><em>本简历正在按访谈内容逐步更新；完整技术过程与待核实信息见 <a href="docs/interview-notes.md">访谈素材记录</a>。</em>
+<!-- roles: all --></p>
+<hr />
+</section>
+<section id="工作经历" class="level2">
+<h2>工作经历</h2>
+<section id="松创智汇" class="level3">
+<h3>松创智汇</h3>
+<p><em>(约 2023/09 ~ 至今)</em> 创始人 / 技术负责人</p>
+<p>从零建设公司的技术基础设施，围绕网络、基础平台、AI Agent
+和开发者工具开展研发，并参与企业内部系统相关技术合作。当前阶段以技术建设、产品探索和既有项目完善为主。</p>
+<ol type="1">
+<li>主导构建基础平台与业务支撑能力，涵盖账号与用户体系、支付与商城接入、员工系统、文件与存储服务、聊天与协作系统，为后续产品和项目提供可复用的基础设施。</li>
+<li>建设 AI 模型 / Agent
+网关及配套客户端，支持通过统一入口访问模型、开展对话和相关应用探索。</li>
+<li>持续开发网络、服务器管理、文件索引和媒体增强等工具，重点实践跨领域系统设计、协议实现和产品化。</li>
+<li>研发 iOS / Android 等移动端应用，包括 MQTT
+开发者工具、通用题库练习应用、NFC 读写工具及 VPN
+客户端；具体项目的公开发布状态和技术细节见下文。</li>
+</ol>
+</section>
+<section id="bytedance-字节跳动" class="level3">
+<h3>Bytedance 字节跳动
+<!-- roles: frontend, backend, lead, platform --></h3>
+<p><em>(2021/08 ~ 2023/09)</em> 火山引擎 IaaS 前端研发负责人</p>
+<p>负责火山引擎 IaaS
+云计算的前端研发团队的团队管理和架构设计工作，团队规模 60+
+人左右，分为计算、网络、存储、私有化
+等小组，分布在北京、上海和成都。</p>
+<ol type="1">
+<li>在团队管理方面，我需要根据业务情况梳理团队人员梯队结构，评估人员缺口针对性招聘面试，与团队成员沟通并设定绩效目标、成长规划、沟通绩效和奖金情况。
+<!-- roles: lead --></li>
+<li>与业务侧沟通对齐目标，制定团队发力方向，设定业务目标，
+<!-- roles: lead --></li>
+<li>根据目标与团队核心成员沟通，设计技术架构和方案，搭建项目，在质量、性能、体验等方面针对性优化。
+<!-- roles: frontend, lead --></li>
+<li><strong>研发效率与发布架构：</strong> 主导将传统 Node.js BFF
+改造为类 FaaS 内部函数平台 <strong>Cloudfun
+Server</strong>。平台封装为可独立安装、启动的 npm
+包，提供本地函数网关和管理控制台；函数预编译后存储在数据库中，通过请求
+Header 选择业务版本，支持多版本共存、快速切换和回滚。
+<!-- roles: backend, platform --></li>
+<li><strong>渐进式迁移与治理：</strong>
+通过新旧系统并行、逐步迁移及部分接口的机械性转换，将负责业务原有 BFF
+接口最终迁移完毕；整合监控、指标告警与自动回滚。原先跨地域分批发布、需人工值守数小时的过程，优化为<strong>秒级发布生效</strong>。平台具备跨业务复用的设计，但截至离职时主要服务于所在团队，其他团队的实际推广规模未确认。
+<!-- roles: backend, lead, platform --></li>
+<li><strong>质量保障：</strong>
+推动前端自动化回归测试，建设基于内部用户操作录制与回放的测试平台。由研发自测和
+QA
+关键链路测试积累初始用例，后续持续收集内部操作，降低重复手工编写用例的成本，逐步扩充测试场景覆盖。
+<!-- roles: frontend, lead, platform --></li>
+<li><strong>云控制台体验：</strong>
+与产品、设计协作，对标主流云平台，将控制台 UI 迁移并统一到 Arco
+Design，针对跨地域时间选择、实例规格、磁盘容量和网络带宽等云业务控件进行设计优化与组件封装，统一视觉和交互规范。
+<!-- roles: frontend --></li>
+</ol>
+</section>
+<section id="阿里巴巴-蚂蚁集团" class="level3">
+<h3>阿里巴巴 / 蚂蚁集团
+<!-- roles: frontend, backend, lead, platform, product --></h3>
+<p><em>(2019/03 ~ 2021/05)</em> 综合金融前端负责人 / 资深技术专家</p>
+<p>负责网商银行综合金融产品线的前端业务对接、技术架构及研发团队建设，覆盖存款、理财、贷款、票据等方向。面对多产品需求零散、迭代节奏不一和技术架构、工具链碎片化，从加入之初便以跨业务统一、分层抽象和可复用能力建设为工作重点。</p>
+<ol type="1">
+<li><strong>产品线研发治理：</strong>
+推动跨产品统一需求收口、建设需求池并跟踪研发状态，统筹多业务需求交付；重点保障西进项目、网商开户优化、余利宝性能优化等业务专项。
+<!-- roles: lead, product --></li>
+<li><strong>金融前端技术体系：</strong>
+梳理共性并推进分层复用，建设/沉淀
+<code>mybank-utils</code>、<code>mybank-bankinfo</code>、<code>mybank-components</code>、<code>yulibao-components</code>、<code>mybank-hooks</code>、<code>flyover-hooks</code>、<code>mybank-toolkit</code>
+等通用能力，支持综合金融多个产品的研发实践。
+<!-- roles: frontend, platform --></li>
+<li><strong><a href="https://github.com/lsongdev/flyover">Flyover</a>
+统一 JSBridge：</strong>
+<strong>独立提出、设计并实现</strong>跨支付宝、网商银行、淘宝等客户端的
+Bridge 适配框架，统一环境识别、不同 Native Bridge
+协议及业务接口，减少业务代码直接调用底层协议的耦合；首先在余利宝业务应用。
+<!-- roles: frontend, platform --></li>
+<li><strong>重点金融产品：</strong> 担任余利宝技术主
+Owner，负责相关研发流程设计与技术推进；参与网商有数产品需求、系统架构和营销方案设计，并涉及企业网银、小账本等多项业务。具体性能成果和项目覆盖范围留待历史文档核实。
+<!-- roles: lead, product --></li>
+<li><strong>团队技术成长与工程效率：</strong>
+指导工程师用规则列表及权重过滤机制替代复杂限额条件判断，改善维护性。
+<!-- roles: lead --></li>
+<li><strong>跨端测试工具：</strong> 围绕多客户端 App
+内页面验证建设模拟器管理工具，推进跨端测试效率相关实践。
+<!-- roles: frontend, platform --></li>
+<li><strong>前瞻性技术研究：</strong>
+针对高度原子化的金融服务接口，探索通过函数化网关提供接口聚合、缓存、RPC
+与隔离执行等能力的架构思路；在蚂蚁时期属于技术设想，<strong>不等同于已上线的
+FaaS 平台</strong>。 <!-- roles: backend, platform --></li>
+<li><strong>设计稿转代码探索：</strong> 独立完成过 Sketch
+设计稿转代码的效率工具探索，但未在多业务推广。
+<!-- roles: frontend, platform --></li>
+</ol>
+<p><em>本段访谈仍在补充，项目细节、技术指标、设计稿转代码工具以及函数化网关设想的原始资料待核实；详见
+<a href="docs/interview-notes.md">访谈记录</a>。</em>
+<!-- roles: all --></p>
+</section>
+<section id="美团网" class="level3">
+<h3>美团网
+<!-- roles: frontend, backend, lead, platform, product --></h3>
+<p>Meituan.com is a Chinese group buying website for locally found
+consumer products and retail services. The company is headquartered in
+Beijing and was founded in 2010 by Xing Wang. <!-- roles: all --></p>
+<p>在美团这四年间，主要有两个阶段，一个契机是正值美团电影在向猫眼电影转变，我以全栈架构工程师的优势参与了整个产品快速迭代的过程，对整个产品技术脉络比较了解。也有幸与产品共同成长，发挥了我的价值。</p>
+<p>针对运营反馈的电影票价被自动化采集和竞争性跟价问题，我独立提出并实现了首版自定义字体编码映射反采集方案。针对固定映射被逆向的情况，我提出动态字体更新思路，并与当时的技术负责人共同完善方案；定时刷新与缓存主要由对方实现，我参与
+Review
+和改进。运营后续未持续反馈同类问题；专利与公开技术文章的具体信息尚待核实。
+<!-- roles: all --></p>
+<p>第二个阶段主要是在沉淀技术方案，将之前在业务中的经验抽象、复用，填补了集团内的
+Node.js
+生态的很多空白，使得我们可以在更多场景中落地，产生规模效应，提高整体生产率。
+<!-- roles: backend, lead, platform --></p>
+<p><em>(2017/05 ~ 2019/03)</em> Team Leader / Senior Software
+Engineer</p>
+<ol type="1">
+<li><strong>美团主站重构：</strong> 与业务负责人协同，负责 PC / 移动 Web
+主站技术选型和服务端架构重构；结合猫眼 Canary 的实践经验演进
+Kanary，围绕服务端渲染、缓存策略、高并发性能及 Node.js
+稳定性建设通用能力，通过严格性能验收并上线。
+<!-- roles: frontend, backend, platform --></li>
+<li><strong>技术平台 Turbo 2.0：</strong> 接手美团既有的 Koa/Turbo
+框架，主导架构重构与模块化扩展，提供可按需组合的服务端/全栈开发能力；以一行启动、约定式
+Controller、路由 DSL、配套
+CLI、文档和技术宣讲降低接入门槛，协助其他业务团队迁移与落地。
+<!-- roles: backend, platform --></li>
+<li><strong>Node.js 运行时诊断：</strong>
+针对内存持续增长和进程崩溃，利用 Heap Snapshot
+排查运行时版本问题与业务内存引用，将阈值触发的内存分析、快照上报及手动诊断能力沉淀为框架插件。
+<!-- roles: backend, platform --></li>
+<li><strong>商场小程序批量生成平台：</strong>
+负责商场业务前端技术方案，带领约 4–5
+人的小团队设计并建设面向不同商场品牌的微信小程序平台，将模板/模块组合、打包、上传、二维码预览及发布等流程工程化，支持批量生成独立品牌小程序。
+<!-- roles: frontend, lead, platform, product --></li>
+<li><strong>小程序动态化与跨业务复用：</strong> 探索类 JS VM、模板 VM 与
+JSON
+页面树驱动的动态渲染方案，在静态模块组合之外支持运营活动的配置化更新；相关动态化技术被美团主微信小程序采用，以应对多业务入口、包体积及动态运营场景。后来将相关构建与分析能力提取为开源项目
+<strong><a href="https://github.com/lsongdev/vxapp">VXAPP</a></strong>。
+<!-- roles: frontend, platform, product --></li>
+<li><strong>原生 App 小程序框架探索：</strong> 后期参与美团 iOS/Android
+App 内自研小程序框架的技术探索，在团队既定的 Flutter/Skia
+技术方向下，负责 DOM/CSS 到 Flutter
+组件树的渲染适配相关工作；不负责整体架构选型或底层渲染引擎。项目最终落地状态待确认。
+<!-- roles: frontend, platform --></li>
+<li>结合业务规划协调团队资源与任务分工，开展工程师培养和技术指导。
+<!-- roles: lead --></li>
+</ol>
+<p><em>(2015/05 ~ 2017)</em> FullStack Software Engineer</p>
+<ol type="1">
+<li>从美团主站移动 Web
+研发团队抽调参与美团电影早期孵化（后独立为猫眼电影），作为核心全栈工程师承担前端、业务后端和
+Node.js
+服务端架构设计与实现；为搜索引擎收录及性能要求设计服务端渲染方案，并持续演进内部
+<strong>Canary</strong> 框架
+<!-- roles: frontend, backend, platform, product --></li>
+<li><strong>票价反采集：</strong>
+独立提出并上线自定义字体编码映射方案；在静态规则被逆向后提出动态更新策略，与技术负责人共同迭代（对方主导自动刷新/缓存的实现，本人参与评审和优化），提高自动化采价的维护成本。
+<!-- roles: frontend, backend --></li>
+<li>负责猫眼电影管理后台的管理和建设工作 <!-- roles: frontend --></li>
+<li>猫眼电影影院管理系统前端负责人，参与了核心设计和架构工作
+<!-- roles: frontend, platform --></li>
+<li>带领团队做原有项目的迁移工作，制定迁移计划，技术方案，项目排期，指导团队成员完成相关工作
+<!-- roles: lead, platform --></li>
+<li>保障猫眼电影前端组各业务方向的需求评审，排期，和开发工作的有序进行。
+<!-- roles: lead --></li>
+<li>在推动业务快速前进的同时，不断思考总结积累业务发展中的经验，完善团队的基础建设
+<!-- roles: lead, platform --></li>
+</ol>
+</section>
+<section id="光合新知北京科技有限公司" class="level3">
+<h3>光合新知(北京)科技有限公司
+<!-- roles: frontend, backend, lead, platform --></h3>
+<p><em>(2014/07 ~ 2015/03)</em> FullStack Software Engineer</p>
+<p>K12 教育创业赛道，主要负责洋葱数学产品研发</p>
+<ol type="1">
+<li>负责光合新知教师后台研发工作，交互式教学视频播放器核心研发</li>
+<li>研发洋葱数学数据可视化平台，数据分析与可视化</li>
+<li>负责团队的项目框架开发、组件抽象、促进前端工程化建设</li>
+</ol>
+</section>
+<section id="北京盈润天成科技有限公司" class="level3">
+<h3>北京盈润天成科技有限公司 <!-- roles: all --></h3>
+<p><em>(2012/10 ~ 2014/06)</em> FullStack Software Engineer</p>
+<ol type="1">
+<li>负责上海市海关单证信息电子化系统的开发工作</li>
+<li>负责企业人事管理系统开发工作</li>
+<li>负责团队的工程化体系建设等相关工作</li>
+</ol>
+</section>
+<section id="金山软件北京" class="level3">
+<h3>金山软件（北京）
+<!-- roles: frontend, backend, lead, platform --></h3>
+<p>Kingsoft was founded in 1988 by the JinShan company located in Hong
+Kong. Kingsoft researched and developed word processors and other office
+applications, such as its flagship product, Word Processing System 1.0,
+which launched in 1989.</p>
+<p><em>(2012/05 ~ 2012/08)</em> Software Engineer</p>
+<ol type="1">
+<li>主要负责 Kingsoft WPS 的插件开发 (COM组件) 工作</li>
+<li>建设银行 DocView 系统搭建部署工作，实现在 Web 端显示 Office
+文档</li>
+<li>国家电网集团 Office 集成</li>
+<li>使用 NTKO 组件实现 Web 端集成开发, 集成, 优化, 测试</li>
+<li><a href="http://officeconverter.codeplex.com">Office Document
+Converter</a> 是一个基于 Kingsoft WPS 的开源文档转换工具</li>
+</ol>
+</section>
+<section id="沈阳卓越科技有限公司" class="level3">
+<h3>沈阳卓越科技有限公司 <!-- roles: all --></h3>
+<p><em>(2010/11 ~ 2012/04)</em> Software Engineer</p>
+<ol type="1">
+<li>卓越EF呼叫中心系统（实习）</li>
+<li>沈阳市政府政务信息化系统</li>
+<li>鞍山市肿瘤医院挂号 / 科室导诊系统</li>
+</ol>
+<hr />
+</section>
+</section>
+<section id="教育经历" class="level2">
+<h2>教育经历</h2>
+<ul>
+<li><em>(2006/09 ~ 2010/09)</em> 辽宁华商经济学院 / 工商管理 / 本科</li>
+<li><em>(2015/09 ~ 2018/09)</em> 华中师范大学 / 计算机应用技术</li>
+</ul>
+<hr />
+</section>
+<section id="开源项目和作品" class="level2">
+<h2>开源项目和作品</h2>
+<p><em>开源社区爱好者以及坚定支持者</em></p>
+<section id="近年研发与产品实践持续补充" class="level3">
+<h3>近年研发与产品实践（持续补充）</h3>
+<ul>
+<li><strong><a href="https://github.com/lsongdev/pyblocks">PyBlocks</a></strong>：陪孩子玩电子积木时，发现每换一块开发板就要重新熟悉一套工具，于是独立开发了浏览器积木编程工作台。用户可先搭积木，再连接
+micro:bit、ESP32、Pico 或 LEGO SPIKE Prime，上传生成的 Python
+并查看运行结果。</li>
+<li><strong><a href="https://chat.lsong.org/">ReaChat</a></strong>：面向个人与团队的实时聊天应用，提供
+Web 和原生 iOS 客户端；实现消息同步、实时流式消息和音视频通话，iOS 通过
+TestFlight 验证版本。</li>
+<li><strong><a href="https://github.com/lsongdev/files-go">files-go</a></strong>：面向
+NAS /
+文件管理场景的文件索引与媒体增强系统，围绕海量文件索引、多挂载点以及插件式媒体元数据处理展开设计，支持文件浏览与媒体资源聚合。</li>
+<li><strong><a href="https://github.com/lsongdev/picovpn-ios">PicoVPN
+iOS</a></strong>：基于 Apple NetworkExtension 与 Xray-core 的 iOS VPN
+客户端。先以 Swift 验证网络流量接入，再研究 Go 交叉编译，自行实现应用与
+Xray
+内核之间的桥接层，构建多协议配置模型与交互界面；已在真实设备上实现可用的网络代理能力，尚未正式上架
+App Store。</li>
+<li><strong><a href="https://github.com/lsongdev/flakemq-ios">FlakeMQ</a></strong>：面向开发者的轻量
+MQTT 客户端，将服务器、Topic 与消息收发组织为类似聊天的交互流程；集成
+CocoaMQTT，处理连接保活和断线重连。已上架 App
+Store，有一定自然下载。</li>
+<li><strong><a href="https://github.com/lsongdev/ExamGo">ExamGo</a></strong>：由业余无线电考试题库网页工具演进而来的通用练习应用，题库与应用逻辑分离，可按统一格式加载题库，支持练习、模拟考试和评分。已上架。</li>
+<li><strong><a href="https://github.com/lsongdev/easynfc-ios">Easy
+NFC</a></strong>：在研究 NFC
+标签、通信机制及数据读写原理的过程中开发的移动工具，重在协议探索和简洁的标签读写体验；具体支持范围及发布状态待补充。</li>
+</ul>
+</section>
+<section id="开源项目" class="level3">
+<h3>开源项目</h3>
+<ul>
+<li><a href="https://github.com/lsongdev/pyblocks">pyblocks</a> Visual
+MicroPython programming for real hardware.</li>
+<li><a href="https://github.com/lsongdev/yuzukineko-linux">yuzukineko-linux</a>
+Reproducible Linux USB serial console setup for the YuzukiNeko
+F101S3.</li>
+<li><a href="https://github.com/lsongdev/ohmyserver">ohmyserver</a> A
+lightweight, self-hosted server control panel written in Go.</li>
+<li><a href="https://github.com/lsongdev/tinyradio">tinyradio</a>
+ESP32-based AM/FM/SSB receiver firmware for SI4732 radios.</li>
+<li><a href="https://github.com/lsongdev/uvk6-reborn">uvk6-reborn</a>
+Experimental radio firmware for the Quansheng UV-K6.</li>
+<li><a href="https://github.com/lsongdev/mytv-android">mytv-android</a>
+A simple IPTV app for Android TV.</li>
+<li><a href="https://github.com/lsongdev/vxapp">vxapp</a> A CLI toolkit
+for building, previewing, and publishing WeChat Mini Programs.</li>
+<li><a href="https://github.com/lsongdev/node-escpos">node-escpos</a>
+ESC/POS Printer driver for node ⛳️</li>
+<li><a href="https://github.com/lsongdev/konke">konke</a> 🔌 konke sdk
+for node.js</li>
+<li><a href="https://github.com/lsongdev/node-bluetooth">node-bluetooth</a>
+Bluetooth serial port communication for Node.js</li>
+<li><a href="https://github.com/lsongdev/node-yeelight">node-yeelight</a> 💡 A
+Node.js lib for the yeelight smart bulb</li>
+<li><a href="https://www.npmjs.com/package/multiline.js">multiline.js</a>
+Multiline strings in JavaScript</li>
+<li><a href="https://www.npmjs.com/package/wechat-lite">wechat-lite</a>
+wechat js api</li>
+<li><a href="https://github.com/lsongdev/xfind">xfind</a> 🔍 Simple and
+fast glob alternative in Node.js, just ~65lines!</li>
+<li><a href="https://www.npmjs.com/package/express-favicon">express-favicon</a>
+express favicon</li>
+<li><a href="https://www.npmjs.com/package/geoip-local">geoip-local</a>
+geoip tools for nodejs .</li>
+<li><a href="https://github.com/lsongdev/minidate">minidate</a> 📅
+Minimal Date Library for JavaScript and Node.js with no dependencies,
+just ~3kb!</li>
+<li><a href="https://github.com/lsongdev/mongoose-paginate">mongoose-paginate</a>
+Mongoose paginate.</li>
+<li><a href="https://github.com/lsongdev/simsimi">simsimi</a> 🐥 Simsimi
+API in Node.js 🐔</li>
+<li><a href="https://github.com/lsongdev/pinyin.js">pinyin.js</a>
+convert Chinese to PinYin</li>
+<li><a href="https://github.com/lsongdev/node-ntp">ifconfig</a> ⌛
+simple network time protocol implementation for node.js</li>
+<li><a href="https://github.com/lsongdev/node-dns">dns2</a> 🌐 DNS
+Server and Client Implementation in Pure JavaScript.</li>
+<li><a href="https://github.com/kelpjs">kelp projects</a> The next
+full-featured javascript frameworks.</li>
+</ul>
+<p>for more projects please visit <a href="https://github.com/lsongdev">GitHub.com</a> .</p>
+</section>
+<section id="技术文章" class="level3">
+<h3>技术文章 <!-- roles: frontend, backend, lead, platform --></h3>
+<ul>
+<li><a href="https://blog.lsong.org/2018/09/phicomm-k2-router-repair.html">Flash
+Chip of a Phicomm K2 Router With a Programmer</a></li>
+<li><a href="https://blog.lsong.org/2021/02/clubhouse-app.html">Why
+Clubhouse is so Popular</a></li>
+<li><a href="https://blog.lsong.org/2020/12/you-should-use-right-side-usbc-port.html">You
+Should Use Right Side USB-C Port</a></li>
+<li><a href="https://blog.lsong.org/2016/02/linux-low-level-input-event-reading.html">Linux
+Low-level Input Event Reading</a></li>
+<li><a href="https://blog.lsong.org/2014/01/setup-openwrt-on-wr720n.html">Setup
+OpenWRT on WR720N</a></li>
+<li><a href="https://blog.lsong.org/2014/01/install-ruby-2-0-on-mac-os-x-without-rvm.html">Install
+Ruby2.0 on Mac OS X without RVM</a></li>
+<li><a href="https://blog.lsong.org/2014/01/how-to-set-up-your-own-git-server-on-linux.html">How
+to set up your own Git server on Linux</a></li>
+</ul>
+<p>for more posts please visit: https://blog.lsong.org .</p>
+</section>
+</section>
+<section id="技能清单" class="level2">
+<h2>技能清单 <!-- roles: all --></h2>
+<p>以下均为我熟练使用的技能</p>
+<ul>
+<li>编程语言：golang/node.js/ruby/python/php/csharp/java/c/cpp</li>
+<li>前端框架：react/vue/angular/backbone/ember</li>
+<li>前端工具：vite/esbuild/webpack/gulp/postcss/less/jade</li>
+<li>服务端框架：gin/koa/express/rails/sinatra/lavaral/thinkphp</li>
+<li>数据库相关：PostgresSQL/MongoDB/MySQL/SQLite/MS-SQLSERVER</li>
+<li>移动端开发：iOS/Android/ReactNative/微信小程序</li>
+<li>嵌入式开发：stm32/esp32/stc89cxx/ch34x</li>
+</ul>
+<hr />
+</section>
+<section id="兴趣爱好" class="level2">
+<h2>兴趣爱好 <!-- roles: all --></h2>
+<ul>
+<li>技术宅, Hacker</li>
+<li>业余无线电</li>
+<li>硬件嵌入式开发</li>
+<li>RC 航模 / 无人机</li>
+<li>数字, 模拟电路</li>
+</ul>
+</section>
+<section id="致谢" class="level2">
+<h2>致谢</h2>
+<p>感谢您花时间查看我的简历 , 请通过下面的社交网络关注我:</p>
+<p><a href="https://twitter.com/lsongdev">Twitter</a> / <a href="https://facebook.com/lsongdev">Facebook</a> / <a href="https://instagram.com/lsongdev">Instagram</a> / <a href="http://weibo.com/song940">Weibo</a> / <a href="https://v2ex.com/member/lsongdev">V2EX</a> / <a href="https://ruby-china.org/lsongdev">RubyChina</a></p>
+<p>期待能有机会和您共事。</p>
+<p>Lsong<br />
+<a href="mailto:hi@lsong.org" class="email">hi@lsong.org</a><br />
+http://lsong.org<br />
+2015-10-18 wrote by Lsong .</p>
+</section>
+</section>
+  </main>
+<script>
+(() => {
+  const printButton = document.querySelector('.print-resume');
+  printButton.addEventListener('click', () => window.print());
+  printButton.hidden = false;
+  const nav = document.querySelector('.resume-views');
+  const main = document.querySelector('main');
+  const pdfLink = document.querySelector('[data-pdf-link]');
+  const buttons = Array.from(nav.querySelectorAll('button[data-view]'));
+  const views = new Set(buttons.map(button => button.dataset.view));
+  const items = new Map();
+  const lists = new Set();
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_COMMENT);
+  for (let note = walker.nextNode(); note; note = walker.nextNode()) {
+    const text = note.data.trim();
+    if (!text.startsWith('roles:')) continue;
+    const heading = note.parentElement.closest('h2, h3, h4, h5, h6');
+    const row = note.parentElement.closest('li');
+    const item = row || (heading?.parentElement.matches('section') ?
+      heading.parentElement : note.parentElement.closest('p'));
+    const roles = text.slice(6).split(',').map(role => role.trim());
+    if (!item || !roles.every(role => views.has(role))) continue;
+    for (const role of roles) {
+      if (!items.has(item)) items.set(item, new Set());
+      items.get(item).add(role);
+    }
+    if (row) lists.add(row.parentElement);
+  }
+  if (!items.size) return;
+  let animation;
+  function apply(view, animate) {
+    pdfLink.href = view === 'all' ? 'resume.pdf' : 'resume-' + view + '.pdf';
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button.dataset.view === view);
+    }
+    for (const [item, roles] of items) item.hidden = view !== 'all' && !roles.has(view);
+    for (const list of lists) {
+      list.hidden = Array.from(list.children).every(item => item.hidden);
+    }
+    // Hide an empty heading only when its sole content is a filtered list.
+    for (const list of lists) {
+      const heading = list.previousElementSibling;
+      const after = list.nextElementSibling;
+      if (heading?.matches('h2, h3, h4, h5, h6') &&
+          (!after || after.matches('h2, h3, h4, h5, h6'))) heading.hidden = list.hidden;
+    }
+    main.dispatchEvent(new Event('resume-view-change'));
+    animation?.cancel();
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      animation = main.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 160 });
+    }
+  }
+  function fromUrl() {
+    const view = new URL(location.href).searchParams.get('view');
+    const valid = views.has(view) ? view : 'all';
+    if (nav.hidden || buttons.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.view !== valid) {
+      apply(valid, false);
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (view === 'all') url.searchParams.delete('view');
+    else url.searchParams.set('view', view);
+    history.pushState(null, '', url);
+    apply(view, true);
+  });
+  addEventListener('popstate', fromUrl);
+  fromUrl();
+  nav.hidden = false;
+})();
+
+(() => {
+  const main = document.querySelector('main');
+  const button = document.querySelector('.translate-resume');
+  const status = document.getElementById('translation-status');
+  const han = /\p{Script=Han}/u;
+  const skip = '[hidden], [aria-hidden="true"], [translate="no"], a[href^="mailto:"], a[href^="tel:"], code, script, style';
+  let original = new Map();
+  const translations = new Map();
+  let pending;
+  button.hidden = false;
+
+  function textNodes() {
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const element = node.parentElement;
+        const block = element.closest('p, li, h1, h2, h3, h4, h5, h6');
+        return han.test(node.data) && block && !element.closest(skip) &&
+          !block.querySelector('a[href*="interview-notes"]') &&
+          element.getClientRects().length ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+    return nodes;
+  }
+
+  function reset() {
+    pending?.abort();
+    pending = null;
+    for (const [node, value] of original) node.data = value;
+    original.clear();
+    setButton('EN', '云翻译为英文');
+    status.textContent = '';
+  }
+
+  function setButton(label, accessibleLabel) {
+    button.textContent = label;
+    button.setAttribute('aria-label', accessibleLabel);
+    button.title = label === 'EN' ? '用 MyMemory 翻译当前视角' : accessibleLabel;
+  }
+
+  function withDeadline(start, signal, ms) {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) { reject(signal.reason); return; }
+      const abort = () => finish(reject, signal.reason);
+      const timer = setTimeout(() => finish(reject, new Error('Translation timed out')), ms);
+      function finish(settle, value) {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', abort);
+        settle(value);
+      }
+      signal.addEventListener('abort', abort, { once: true });
+      Promise.resolve().then(start).then(
+        value => finish(resolve, value),
+        error => finish(reject, error)
+      );
+    });
+  }
+
+  async function online(value, signal) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    let chunk = '';
+    for (const sentence of new Intl.Segmenter('zh', { granularity: 'sentence' }).segment(value)) {
+      if (encoder.encode(chunk + sentence.segment).length <= 480) {
+        chunk += sentence.segment;
+        continue;
+      }
+      if (chunk) chunks.push(chunk);
+      chunk = '';
+      for (const char of sentence.segment) {
+        if (encoder.encode(chunk + char).length > 480) {
+          chunks.push(chunk);
+          chunk = '';
+        }
+        chunk += char;
+      }
+    }
+    if (chunk) chunks.push(chunk);
+    const out = [];
+    for (const part of chunks) {
+      const url = new URL('https://api.mymemory.translated.net/get');
+      url.searchParams.set('q', part);
+      url.searchParams.set('langpair', 'zh-CN|en');
+      const response = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!response.ok) throw Error('Translation request failed');
+      const data = await response.json();
+      const translated = data.responseData?.translatedText;
+      if (+data.responseStatus !== 200 || !translated) throw Error('Translation unavailable');
+      out.push(translated);
+    }
+    return out.join(' ');
+  }
+
+  async function translateText(text, signal) {
+    if (!translations.has(text)) {
+      const result = await withDeadline(() => online(text, signal), signal, 10000);
+      translations.set(text, result);
+    }
+    return translations.get(text);
+  }
+
+  function contactRanges(text) {
+    const contact = /[\w.!+%-]+@[\w-]+(?:\.[\w-]+)+|(?:\+?\d[\d ().-]{7,}\d)/giu;
+    return Array.from(text.matchAll(contact), match => {
+      const digits = match[0].replace(/\D/g, '').length;
+      return match[0].includes('@') || (digits >= 9 && digits <= 15) ?
+        [match.index, match.index + match[0].length] : null;
+    }).filter(Boolean);
+  }
+
+  function partsFor(node) {
+    const block = node.parentElement.closest('p, li, h1, h2, h3, h4, h5, h6');
+    const prefix = document.createRange();
+    prefix.setStart(block, 0);
+    prefix.setEnd(node, 0);
+    const offset = prefix.toString().length;
+    const value = node.data;
+    const parts = [];
+    let cursor = 0;
+    for (const [start, end] of contactRanges(block.textContent)) {
+      const a = Math.max(0, start - offset);
+      const b = Math.min(value.length, end - offset);
+      if (a >= b) continue;
+      if (a > cursor) parts.push({ text: value.slice(cursor, a) });
+      parts.push({ text: value.slice(a, b), literal: true });
+      cursor = b;
+    }
+    if (cursor < value.length) parts.push({ text: value.slice(cursor) });
+    return parts;
+  }
+
+  async function translateParts(parts, signal) {
+    const values = [];
+    for (const { text, literal } of parts) {
+      const trimmed = text.trim();
+      if (literal || !han.test(trimmed)) {
+        values.push(text);
+        continue;
+      }
+      const labels = { '联系方式': 'Contact', '电话：': 'Phone: ', '手机：': 'Mobile: ', '邮箱：': 'Email: ' };
+      const translated = Object.hasOwn(labels, trimmed) ? labels[trimmed] : await translateText(trimmed, signal);
+      values.push(text.replace(trimmed, () => translated));
+    }
+    return values.join('');
+  }
+
+  function contactRanges(text) {
+    const contact = /[\w.!+%-]+@[\w-]+(?:\.[\w-]+)+|(?:\+?\d[\d ().-]{7,}\d)/giu;
+    return Array.from(text.matchAll(contact), match => {
+      const digits = match[0].replace(/\D/g, '').length;
+      return match[0].includes('@') || (digits >= 9 && digits <= 15) ?
+        [match.index, match.index + match[0].length] : null;
+    }).filter(Boolean);
+  }
+
+  function partsFor(node) {
+    const block = node.parentElement.closest('p, li, h1, h2, h3, h4, h5, h6');
+    const prefix = document.createRange();
+    prefix.setStart(block, 0);
+    prefix.setEnd(node, 0);
+    const offset = prefix.toString().length;
+    const value = node.data;
+    const parts = [];
+    let cursor = 0;
+    for (const [start, end] of contactRanges(block.textContent)) {
+      const a = Math.max(0, start - offset);
+      const b = Math.min(value.length, end - offset);
+      if (a >= b) continue;
+      if (a > cursor) parts.push({ text: value.slice(cursor, a) });
+      parts.push({ text: value.slice(a, b), literal: true });
+      cursor = b;
+    }
+    if (cursor < value.length) parts.push({ text: value.slice(cursor) });
+    return parts;
+  }
+
+  async function translateParts(parts, signal) {
+    const values = [];
+    for (const { text, literal } of parts) {
+      const trimmed = text.trim();
+      if (literal || !han.test(trimmed)) {
+        values.push(text);
+        continue;
+      }
+      const labels = { '联系方式': 'Contact', '电话：': 'Phone: ', '手机：': 'Mobile: ', '邮箱：': 'Email: ' };
+      const translated = Object.hasOwn(labels, trimmed) ? labels[trimmed] : await translateText(trimmed, signal);
+      values.push(text.replace(trimmed, () => translated));
+    }
+    return values.join('');
+  }
+
+  function translationJobs() {
+    const nodes = textNodes();
+    const visible = new Set(nodes);
+    const grouped = new Set();
+    const jobs = [];
+    for (const node of nodes) {
+      if (grouped.has(node)) continue;
+      const row = node.parentElement;
+      const value = row.children.length === 1 && row.firstElementChild?.matches('em') ?
+        row.firstElementChild.firstChild : null;
+      if (value && row.matches('li') && row.firstChild === node && row.childNodes.length === 2 &&
+          row.firstElementChild.childNodes.length === 1 && visible.has(value) &&
+          ['工作经验：', '职业方向：'].includes(node.data.trim()) && !contactRanges(row.textContent).length) {
+        grouped.add(value);
+        jobs.push({ nodes: [node, value], text: row.textContent.replace(/\s+/g, ' ').trim() });
+      } else {
+        jobs.push({ nodes: [node], parts: partsFor(node) });
+      }
+    }
+    return jobs;
+  }
+
+  main.addEventListener('resume-view-change', reset);
+  button.addEventListener('click', () => {
+    if (original.size || pending) reset();
+    else translateView();
+  });
+
+  async function translateView() {
+    const jobs = translationJobs();
+    if (!jobs.length) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    pending = controller;
+    setButton('×', '取消翻译');
+    status.textContent = '正在云翻译当前视角…';
+    let done = 0;
+    let next = 0;
+    async function work() {
+      while (!signal.aborted && next < jobs.length) {
+        const { nodes, text, parts } = jobs[next++];
+        const result = parts ? await translateParts(parts, signal) : await translateText(text, signal);
+        if (pending !== controller || signal.aborted) return;
+        for (const node of nodes) original.set(node, node.data);
+        if (nodes.length === 1) {
+          nodes[0].data = result;
+        } else {
+          const colon = result.search(/[:：]/u);
+          nodes[0].data = colon < 0 ? result : result.slice(0, colon) + ': ';
+          nodes[1].data = colon < 0 ? '' : result.slice(colon + 1).trim();
+        }
+        status.textContent = '正在翻译 ' + ++done + ' / ' + jobs.length + '…';
+      }
+    }
+    try {
+      await Promise.all(Array.from({ length: Math.min(4, jobs.length) }, work));
+      if (pending === controller) status.textContent = '英文预览 · 机器翻译';
+    } catch {
+      if (pending === controller) {
+        controller.abort();
+        const suffix = original.size ? '已显示译出的部分。' : '未修改原文。';
+        status.textContent = '云翻译没能完成，可能已达到额度。' + suffix;
+      }
+    } finally {
+      if (pending === controller) {
+        pending = null;
+        if (original.size) setButton('中', '恢复中文原文');
+        else setButton('EN', '云翻译为英文');
+      }
+    }
+  }
+
+})();
+
+</script>
+</body>
+</html>

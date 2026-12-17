@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé</title>
+  <script>
+    const resume = new URL('./resume.html', location.href);
+    resume.search = location.search;
+    resume.hash = location.hash;
+    location.replace(resume.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./resume.html"></noscript>
+</head>
+<body>
+  <p><a href="./resume.html">打开简历 / Open résumé</a></p>
+</body>
+</html>

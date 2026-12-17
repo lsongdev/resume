@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="$author$">
+  <title>$pagetitle$</title>
+$for(css)$
+  <link rel="stylesheet" href="$css$">
+$endfor$
+</head>
+<body>
+  <nav class="resume-toolbar" aria-label="简历导航">
+    <a class="resume-home" href="#" lang="en">Résumé</a>
+    <div class="resume-views" role="group" aria-label="简历视角" hidden>
+      <button type="button" data-view="all" aria-pressed="true">总览</button>
+      <button type="button" data-view="frontend" aria-pressed="false">前端专家</button>
+      <button type="button" data-view="backend" aria-pressed="false">后端专家</button>
+      <button type="button" data-view="lead" aria-pressed="false">团队负责人</button>
+      <button type="button" data-view="platform" aria-pressed="false">架构师</button>
+      <button type="button" data-view="product" aria-pressed="false">产品负责人</button>
+    </div>
+    <div class="downloads" role="group" aria-label="下载简历">
+      <span>Format</span>
+      <a data-pdf-link href="resume.pdf">PDF</a>
+      <a href="resume.md">Markdown</a>
+      <button type="button" class="translate-resume" aria-describedby="translation-status" aria-label="云翻译为英文" title="用 MyMemory 翻译当前视角" hidden>EN</button>
+      <button type="button" class="print-resume" hidden>打印</button>
+    </div>
+  </nav>
+  <p id="translation-status" role="status"></p>
+  <main>
+$body$
+  </main>
+<script>
+(() => {
+  const printButton = document.querySelector('.print-resume');
+  printButton.addEventListener('click', () => window.print());
+  printButton.hidden = false;
+  const nav = document.querySelector('.resume-views');
+  const main = document.querySelector('main');
+  const pdfLink = document.querySelector('[data-pdf-link]');
+  const buttons = Array.from(nav.querySelectorAll('button[data-view]'));
+  const views = new Set(buttons.map(button => button.dataset.view));
+  const items = new Map();
+  const lists = new Set();
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_COMMENT);
+  for (let note = walker.nextNode(); note; note = walker.nextNode()) {
+    const text = note.data.trim();
+    if (!text.startsWith('roles:')) continue;
+    const heading = note.parentElement.closest('h2, h3, h4, h5, h6');
+    const row = note.parentElement.closest('li');
+    const item = row || (heading?.parentElement.matches('section') ?
+      heading.parentElement : note.parentElement.closest('p'));
+    const roles = text.slice(6).split(',').map(role => role.trim());
+    if (!item || !roles.every(role => views.has(role))) continue;
+    for (const role of roles) {
+      if (!items.has(item)) items.set(item, new Set());
+      items.get(item).add(role);
+    }
+    if (row) lists.add(row.parentElement);
+  }
+  if (!items.size) return;
+  let animation;
+  function apply(view, animate) {
+    pdfLink.href = view === 'all' ? 'resume.pdf' : 'resume-' + view + '.pdf';
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', button.dataset.view === view);
+    }
+    for (const [item, roles] of items) item.hidden = view !== 'all' && !roles.has(view);
+    for (const list of lists) {
+      list.hidden = Array.from(list.children).every(item => item.hidden);
+    }
+    // Hide an empty heading only when its sole content is a filtered list.
+    for (const list of lists) {
+      const heading = list.previousElementSibling;
+      const after = list.nextElementSibling;
+      if (heading?.matches('h2, h3, h4, h5, h6') &&
+          (!after || after.matches('h2, h3, h4, h5, h6'))) heading.hidden = list.hidden;
+    }
+    main.dispatchEvent(new Event('resume-view-change'));
+    animation?.cancel();
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      animation = main.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 160 });
+    }
+  }
+  function fromUrl() {
+    const view = new URL(location.href).searchParams.get('view');
+    const valid = views.has(view) ? view : 'all';
+    if (nav.hidden || buttons.find(button => button.getAttribute('aria-pressed') === 'true')?.dataset.view !== valid) {
+      apply(valid, false);
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (view === 'all') url.searchParams.delete('view');
+    else url.searchParams.set('view', view);
+    history.pushState(null, '', url);
+    apply(view, true);
+  });
+  addEventListener('popstate', fromUrl);
+  fromUrl();
+  nav.hidden = false;
+})();
+
+(() => {
+  const main = document.querySelector('main');
+  const button = document.querySelector('.translate-resume');
+  const status = document.getElementById('translation-status');
+  const han = /\p{Script=Han}/u;
+  const skip = '[hidden], [aria-hidden="true"], [translate="no"], a[href^="mailto:"], a[href^="tel:"], code, script, style';
+  let original = new Map();
+  const translations = new Map();
+  let pending;
+  button.hidden = false;
+
+  function textNodes() {
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const element = node.parentElement;
+        const block = element.closest('p, li, h1, h2, h3, h4, h5, h6');
+        return han.test(node.data) && block && !element.closest(skip) &&
+          !block.querySelector('a[href*="interview-notes"]') &&
+          element.getClientRects().length ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) nodes.push(node);
+    return nodes;
+  }
+
+  function reset() {
+    pending?.abort();
+    pending = null;
+    for (const [node, value] of original) node.data = value;
+    original.clear();
+    setButton('EN', '云翻译为英文');
+    status.textContent = '';
+  }
+
+  function setButton(label, accessibleLabel) {
+    button.textContent = label;
+    button.setAttribute('aria-label', accessibleLabel);
+    button.title = label === 'EN' ? '用 MyMemory 翻译当前视角' : accessibleLabel;
+  }
+
+  function withDeadline(start, signal, ms) {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) { reject(signal.reason); return; }
+      const abort = () => finish(reject, signal.reason);
+      const timer = setTimeout(() => finish(reject, new Error('Translation timed out')), ms);
+      function finish(settle, value) {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', abort);
+        settle(value);
+      }
+      signal.addEventListener('abort', abort, { once: true });
+      Promise.resolve().then(start).then(
+        value => finish(resolve, value),
+        error => finish(reject, error)
+      );
+    });
+  }
+
+  async function online(value, signal) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    let chunk = '';
+    for (const sentence of new Intl.Segmenter('zh', { granularity: 'sentence' }).segment(value)) {
+      if (encoder.encode(chunk + sentence.segment).length <= 480) {
+        chunk += sentence.segment;
+        continue;
+      }
+      if (chunk) chunks.push(chunk);
+      chunk = '';
+      for (const char of sentence.segment) {
+        if (encoder.encode(chunk + char).length > 480) {
+          chunks.push(chunk);
+          chunk = '';
+        }
+        chunk += char;
+      }
+    }
+    if (chunk) chunks.push(chunk);
+    const out = [];
+    for (const part of chunks) {
+      const url = new URL('https://api.mymemory.translated.net/get');
+      url.searchParams.set('q', part);
+      url.searchParams.set('langpair', 'zh-CN|en');
+      const response = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!response.ok) throw Error('Translation request failed');
+      const data = await response.json();
+      const translated = data.responseData?.translatedText;
+      if (+data.responseStatus !== 200 || !translated) throw Error('Translation unavailable');
+      out.push(translated);
+    }
+    return out.join(' ');
+  }
+
+  async function translateText(text, signal) {
+    if (!translations.has(text)) {
+      const result = await withDeadline(() => online(text, signal), signal, 10000);
+      translations.set(text, result);
+    }
+    return translations.get(text);
+  }
+
+  function contactRanges(text) {
+    const contact = /[\w.!+%-]+@[\w-]+(?:\.[\w-]+)+|(?:\+?\d[\d ().-]{7,}\d)/giu;
+    return Array.from(text.matchAll(contact), match => {
+      const digits = match[0].replace(/\D/g, '').length;
+      return match[0].includes('@') || (digits >= 9 && digits <= 15) ?
+        [match.index, match.index + match[0].length] : null;
+    }).filter(Boolean);
+  }
+
+  function partsFor(node) {
+    const block = node.parentElement.closest('p, li, h1, h2, h3, h4, h5, h6');
+    const prefix = document.createRange();
+    prefix.setStart(block, 0);
+    prefix.setEnd(node, 0);
+    const offset = prefix.toString().length;
+    const value = node.data;
+    const parts = [];
+    let cursor = 0;
+    for (const [start, end] of contactRanges(block.textContent)) {
+      const a = Math.max(0, start - offset);
+      const b = Math.min(value.length, end - offset);
+      if (a >= b) continue;
+      if (a > cursor) parts.push({ text: value.slice(cursor, a) });
+      parts.push({ text: value.slice(a, b), literal: true });
+      cursor = b;
+    }
+    if (cursor < value.length) parts.push({ text: value.slice(cursor) });
+    return parts;
+  }
+
+  async function translateParts(parts, signal) {
+    const values = [];
+    for (const { text, literal } of parts) {
+      const trimmed = text.trim();
+      if (literal || !han.test(trimmed)) {
+        values.push(text);
+        continue;
+      }
+      const labels = { '联系方式': 'Contact', '电话：': 'Phone: ', '手机：': 'Mobile: ', '邮箱：': 'Email: ' };
+      const translated = Object.hasOwn(labels, trimmed) ? labels[trimmed] : await translateText(trimmed, signal);
+      values.push(text.replace(trimmed, () => translated));
+    }
+    return values.join('');
+  }
+
+  function contactRanges(text) {
+    const contact = /[\w.!+%-]+@[\w-]+(?:\.[\w-]+)+|(?:\+?\d[\d ().-]{7,}\d)/giu;
+    return Array.from(text.matchAll(contact), match => {
+      const digits = match[0].replace(/\D/g, '').length;
+      return match[0].includes('@') || (digits >= 9 && digits <= 15) ?
+        [match.index, match.index + match[0].length] : null;
+    }).filter(Boolean);
+  }
+
+  function partsFor(node) {
+    const block = node.parentElement.closest('p, li, h1, h2, h3, h4, h5, h6');
+    const prefix = document.createRange();
+    prefix.setStart(block, 0);
+    prefix.setEnd(node, 0);
+    const offset = prefix.toString().length;
+    const value = node.data;
+    const parts = [];
+    let cursor = 0;
+    for (const [start, end] of contactRanges(block.textContent)) {
+      const a = Math.max(0, start - offset);
+      const b = Math.min(value.length, end - offset);
+      if (a >= b) continue;
+      if (a > cursor) parts.push({ text: value.slice(cursor, a) });
+      parts.push({ text: value.slice(a, b), literal: true });
+      cursor = b;
+    }
+    if (cursor < value.length) parts.push({ text: value.slice(cursor) });
+    return parts;
+  }
+
+  async function translateParts(parts, signal) {
+    const values = [];
+    for (const { text, literal } of parts) {
+      const trimmed = text.trim();
+      if (literal || !han.test(trimmed)) {
+        values.push(text);
+        continue;
+      }
+      const labels = { '联系方式': 'Contact', '电话：': 'Phone: ', '手机：': 'Mobile: ', '邮箱：': 'Email: ' };
+      const translated = Object.hasOwn(labels, trimmed) ? labels[trimmed] : await translateText(trimmed, signal);
+      values.push(text.replace(trimmed, () => translated));
+    }
+    return values.join('');
+  }
+
+  function translationJobs() {
+    const nodes = textNodes();
+    const visible = new Set(nodes);
+    const grouped = new Set();
+    const jobs = [];
+    for (const node of nodes) {
+      if (grouped.has(node)) continue;
+      const row = node.parentElement;
+      const value = row.children.length === 1 && row.firstElementChild?.matches('em') ?
+        row.firstElementChild.firstChild : null;
+      if (value && row.matches('li') && row.firstChild === node && row.childNodes.length === 2 &&
+          row.firstElementChild.childNodes.length === 1 && visible.has(value) &&
+          ['工作经验：', '职业方向：'].includes(node.data.trim()) && !contactRanges(row.textContent).length) {
+        grouped.add(value);
+        jobs.push({ nodes: [node, value], text: row.textContent.replace(/\s+/g, ' ').trim() });
+      } else {
+        jobs.push({ nodes: [node], parts: partsFor(node) });
+      }
+    }
+    return jobs;
+  }
+
+  main.addEventListener('resume-view-change', reset);
+  button.addEventListener('click', () => {
+    if (original.size || pending) reset();
+    else translateView();
+  });
+
+  async function translateView() {
+    const jobs = translationJobs();
+    if (!jobs.length) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    pending = controller;
+    setButton('×', '取消翻译');
+    status.textContent = '正在云翻译当前视角…';
+    let done = 0;
+    let next = 0;
+    async function work() {
+      while (!signal.aborted && next < jobs.length) {
+        const { nodes, text, parts } = jobs[next++];
+        const result = parts ? await translateParts(parts, signal) : await translateText(text, signal);
+        if (pending !== controller || signal.aborted) return;
+        for (const node of nodes) original.set(node, node.data);
+        if (nodes.length === 1) {
+          nodes[0].data = result;
+        } else {
+          const colon = result.search(/[:：]/u);
+          nodes[0].data = colon < 0 ? result : result.slice(0, colon) + ': ';
+          nodes[1].data = colon < 0 ? '' : result.slice(colon + 1).trim();
+        }
+        status.textContent = '正在翻译 ' + ++done + ' / ' + jobs.length + '…';
+      }
+    }
+    try {
+      await Promise.all(Array.from({ length: Math.min(4, jobs.length) }, work));
+      if (pending === controller) status.textContent = '英文预览 · 机器翻译';
+    } catch {
+      if (pending === controller) {
+        controller.abort();
+        const suffix = original.size ? '已显示译出的部分。' : '未修改原文。';
+        status.textContent = '云翻译没能完成，可能已达到额度。' + suffix;
+      }
+    } finally {
+      if (pending === controller) {
+        pending = null;
+        if (original.size) setButton('中', '恢复中文原文');
+        else setButton('EN', '云翻译为英文');
+      }
+    }
+  }
+
+})();
+
+</script>
+</body>
+</html>
